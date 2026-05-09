@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="mk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Кинематско искачување — Планинска игра со зборови</title>
+    <meta name="description" content="Образовна игра со зборови во планински амбиент. Одговори точно и искачи ги планините на Македонија." />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="background" aria-hidden="true"></div>
+    <div class="embroidery embroidery--left" aria-hidden="true"></div>
+    <div class="embroidery embroidery--right" aria-hidden="true"></div>
+
+    <!-- ========== 1. ПОЧЕТЕН ЕКРАН ========== -->
+    <section class="screen active-screen" id="startScreen">
+      <div class="screen__atmosphere" aria-hidden="true">
+        <div class="screen__fog"></div>
+      </div>
+      <div class="homeBestBox" aria-label="Најдобар резултат">
+        <div class="homeBestBox__label">Најдобар резултат во Македонија</div>
+        <div class="homeBestBox__score" id="homeBestScoreValue">0</div>
+        <div class="homeBestBox__player" id="homeBestPlayerValue">Играч: —</div>
+      </div>
+      <div class="screen__center">
+        <div class="startKicker">ВЛЕЗ ВО ПАТУВАЊЕТО</div>
+        <h1 class="startTitle">ПАТЕКА КОН ВИСОЧИНИ</h1>
+        <p class="startText">
+          Во тивка магла и студен воздух, зборовите стануваат чекори. Одговори точно и искачи ги планините на Македонија.
+        </p>
+        <div class="startCard">
+          <button class="button button--primary button--start" id="goToRegistration" type="button">Започни</button>
+          <div class="startHint">5 нивоа • 4 прашања по ниво • 45 секунди по ниво</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 2. РЕГИСТРАЦИЈА ========== -->
+    <section class="screen" id="registrationScreen">
+      <div class="screen__atmosphere" aria-hidden="true">
+        <div class="screen__fog"></div>
+      </div>
+      <div class="screen__center">
+        <div class="regKicker">ПРЕТСТАВИ СЕ</div>
+        <h2 class="regTitle">Регистрација</h2>
+        <p class="regText">Внеси ги твоите податоци за да го започнеш искачувањето.</p>
+
+        <form class="regForm" id="registrationForm" autocomplete="off">
+          <div class="regField">
+            <label class="regField__label" for="regName">Име</label>
+            <input class="regField__input" id="regName" type="text" placeholder="Ана Стојанова" required />
+          </div>
+          <div class="regField">
+            <label class="regField__label" for="regEmail">Е-пошта</label>
+            <input class="regField__input" id="regEmail" type="email" placeholder="име@пример.мк" required />
+          </div>
+          <div class="regField">
+            <label class="regField__label" for="regAge">Години</label>
+            <input class="regField__input" id="regAge" type="number" min="5" max="120" placeholder="15" required />
+          </div>
+          <div class="regActions">
+            <button class="button button--ghost" id="regBackBtn" type="button">Назад</button>
+            <button class="button button--primary" id="regSubmitBtn" type="submit">Продолжи</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ========== 3. ИЗБОР НА ПЛАНИНА ========== -->
+    <section class="screen" id="mountainSelectScreen">
+      <div class="screen__atmosphere" aria-hidden="true">
+        <div class="screen__fog"></div>
+      </div>
+      <div class="selectLayout">
+        <div class="selectPanel">
+          <div class="selectKicker">ЕКСПЕДИЦИЈА</div>
+          <h2 class="selectTitle">Избери планина</h2>
+          <p class="selectText">
+            Одбери правец на срцето. Секоја планина носи свој воздух, светлина и тишина.
+          </p>
+
+          <div class="mapFrame" aria-label="Мапа на Македонија">
+            <svg class="mkMap" viewBox="0 0 520 360" role="img" aria-label="Мапа на Македонија со избрани планини">
+              <defs>
+                <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feColorMatrix
+                    in="blur"
+                    type="matrix"
+                    values="
+                      1 0 0 0 0
+                      0 1 0 0 0
+                      0 0 1 0 0
+                      0 0 0 0.9 0"
+                    result="glow"
+                  />
+                  <feMerge>
+                    <feMergeNode in="glow" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+
+                <linearGradient id="mapFill" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#1b2436" stop-opacity="0.92" />
+                  <stop offset="1" stop-color="#0f1523" stop-opacity="0.92" />
+                </linearGradient>
+                <linearGradient id="mapLight" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity="0.06" />
+                  <stop offset="1" stop-color="#ffffff" stop-opacity="0.00" />
+                </linearGradient>
+              </defs>
+
+              <path
+                class="mkMap__shape"
+                d="M78 120 L124 80 L188 66 L242 88 L288 72 L342 86 L392 84 L442 120 L456 168 L430 214 L444 258 L410 302 L352 314 L300 294 L246 316 L210 300 L172 318 L128 290 L98 252 L66 210 L52 168 Z"
+              />
+              <path
+                class="mkMap__light"
+                d="M92 142 L146 102 L210 92 L246 108 L296 92 L346 112 L400 112 L430 140 L444 172 L424 214 L430 256 L402 288 L348 298 L300 282 L254 298 L214 284 L178 302 L140 280 L112 250 L84 212 L74 172 Z"
+              />
+
+              <g class="mkRegions">
+                <path class="mkRegion" data-mountain="ШАР ПЛАНИНА" d="M88 150 L146 120 L190 132 L186 174 L142 200 L98 190 Z" />
+                <path class="mkRegion" data-mountain="БИСТРА" d="M192 140 L246 124 L284 150 L262 188 L210 198 L186 174 Z" />
+                <path class="mkRegion" data-mountain="НИЏЕ" d="M230 210 L272 196 L316 214 L308 252 L258 268 L224 244 Z" />
+                <path class="mkRegion" data-mountain="ОСОГОВСКИ ПЛАНИНИ" d="M318 148 L380 142 L424 172 L410 214 L360 228 L304 206 L284 150 Z" />
+              </g>
+
+              <g class="mkLabels">
+                <text x="110" y="164">ШАР ПЛАНИНА</text>
+                <text x="202" y="160">БИСТРА</text>
+                <text x="236" y="248">НИЏЕ</text>
+                <text x="318" y="188">ОСОГОВСКИ</text>
+                <text x="318" y="206">ПЛАНИНИ</text>
+              </g>
+            </svg>
+            <div class="mapHint">Помини со глушецот или кликни на означените региони.</div>
+          </div>
+        </div>
+
+        <div class="previewPanel">
+          <div class="previewHero" id="previewHero">
+            <div class="previewFog" aria-hidden="true"></div>
+            <div class="previewSnow" id="previewSnow" aria-hidden="true"></div>
+            <div class="previewContent">
+              <div class="previewSmall">ИЗБРАНА ПЛАНИНА</div>
+              <div class="previewBig" id="previewMountain">—</div>
+              <div class="previewLine" id="previewLine">Одбери регион на мапата за да ја почувствуваш атмосферата.</div>
+            </div>
+          </div>
+
+          <div class="selectActions">
+            <button class="button button--ghost" id="backToRegFromSelect" type="button">Назад</button>
+            <button class="button button--primary" id="confirmMountainButton" type="button" disabled>Продолжи</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 4. ВОВЕД ВО ИСКАЧУВАЊЕ ========== -->
+    <section class="screen" id="introScreen">
+      <div class="screen__atmosphere" aria-hidden="true">
+        <div class="screen__fog"></div>
+      </div>
+      <div class="screen__center">
+        <div class="introKicker">ЕКСПЕДИЦИЈАТА ЗАПОЧНУВА</div>
+        <h2 class="introTitle" id="introMountainName">—</h2>
+        <p class="introMood" id="introMoodLine">—</p>
+        <div class="introMeta">
+          <div class="introMeta__item">
+            <span class="introMeta__label">Нивоа</span>
+            <span class="introMeta__value">5</span>
+          </div>
+          <div class="introMeta__item">
+            <span class="introMeta__label">Прашања/ниво</span>
+            <span class="introMeta__value">4</span>
+          </div>
+          <div class="introMeta__item">
+            <span class="introMeta__label">Време/ниво</span>
+            <span class="introMeta__value">45с</span>
+          </div>
+          <div class="introMeta__item">
+            <span class="introMeta__label">Животи</span>
+            <span class="introMeta__value">❤❤❤</span>
+          </div>
+        </div>
+        <div class="introActions">
+          <button class="button button--ghost" id="backToSelectFromIntro" type="button">Назад</button>
+          <button class="button button--primary button--start" id="startClimbButton" type="button">Почни искачување</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 5. ЕКРАН ЗА ИГРА ========== -->
+    <section class="screen" id="gameScreen">
+      <div id="minimalTimerLine"></div>
+      <div class="gameAtmosphere" aria-hidden="true">
+        <div class="gameVignette"></div>
+        <div class="gameFog"></div>
+        <div class="gameWind"></div>
+        <div class="gameSnow" id="gameSnow"></div>
+      </div>
+
+      <div class="hud">
+        <div class="hud__row">
+          <div class="hud__item">
+            <div class="hud__label">Ниво</div>
+            <div class="hud__value" id="levelValue">1</div>
+          </div>
+          <div class="hud__item hud__item--wide">
+            <div class="hud__label">Планина</div>
+            <div class="hud__value" id="mountainValue">—</div>
+          </div>
+          <div class="hud__item">
+            <div class="hud__label">Време</div>
+            <div class="hud__value" id="timeValue">45</div>
+            <div class="timeBar" aria-hidden="true">
+              <div class="timeBar__fill" id="timeBarFill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud__row">
+          <div class="hud__item">
+            <div class="hud__label">Резултат</div>
+            <div class="hud__value" id="scoreValue">0</div>
+          </div>
+          <div class="hud__item">
+            <div class="hud__label">Животи</div>
+            <div class="hud__value hud__hearts" id="heartsValue">❤❤❤</div>
+          </div>
+          <div class="hud__item">
+            <div class="hud__label">Прашање</div>
+            <div class="hud__value" id="questionCounterValue">1/4</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="route" aria-hidden="true">
+        <div class="route__line">
+          <div class="route__fill" id="routeFill"></div>
+        </div>
+        <div class="route__marker" id="routeMarker"></div>
+      </div>
+
+      <div class="card" id="questionCard">
+        <div class="card__meta">
+          <div class="pill" id="categoryPill">Категорија</div>
+          <div class="mood" id="moodLine">—</div>
+        </div>
+        <h2 class="card__question" id="questionText">—</h2>
+
+        <div class="options" id="optionsBox" role="group" aria-label="Одговори"></div>
+
+        <div class="bottom">
+          <div class="feedback" id="feedbackText"> </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ASCENT & ENDING SCREEN ========== -->
+    <style>
+      #climbingMapScreen {
+        background: #111;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 99999;
+        overflow: hidden;
+        position: relative;
+      }
+      
+      #climbingMapBg {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background-color: #f1f5f9;
+        background-image: url('custom-bg.jpg'); /* The user will name their photo custom-bg.jpg */
+        background-size: cover;
+        background-position: center bottom;
+        z-index: -1;
+      }
+      .bg-filter-shar { filter: none !important; }
+      .bg-filter-nidze { filter: sepia(0.5) hue-rotate(90deg) brightness(1.2) !important; }
+      .bg-filter-bistra { filter: sepia(0.4) hue-rotate(70deg) brightness(1.1) !important; }
+      .bg-filter-osogovo { filter: sepia(0.6) hue-rotate(130deg) brightness(1.3) !important; }
+
+      .ascent-map {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+      }
+
+      .ascent-path-line {
+        position: absolute;
+        bottom: 22%; left: 22%;
+        width: 75%; height: 60%;
+        z-index: 1;
+        pointer-events: none;
+      }
+      .ascent-path-line svg {
+        width: 100%; height: 100%;
+        overflow: visible;
+      }
+      .ascent-path-line path {
+        stroke: rgba(255, 255, 255, 0.4);
+        stroke-width: 6;
+        fill: none;
+        stroke-dasharray: 10, 10;
+        filter: drop-shadow(0 0 5px rgba(255,255,255,0.7));
+      }
+      
+      .checkpoint-wrapper {
+        position: absolute;
+        transform: translate(-50%, 50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        z-index: 2;
+      }
+      
+      .checkpoint {
+        width: 45px; height: 45px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.85);
+        border: 4px solid rgba(74, 222, 128, 0.3);
+        box-shadow: 0 0 20px rgba(74, 222, 128, 0.5), 0 4px 6px rgba(0,0,0,0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        color: #222;
+        font-family: inherit;
+        font-size: 20px;
+        transition: all 0.3s ease;
+      }
+      
+      .checkpoint.peak {
+        border-color: rgba(250, 204, 21, 0.8);
+        box-shadow: 0 0 30px rgba(250, 204, 21, 1);
+        background: #facc15;
+        color: #fff;
+      }
+
+      .checkpoint-label {
+        margin-top: 25px;
+        text-align: center;
+        font-size: 14px;
+        font-weight: bold;
+        color: #111;
+        text-shadow: 0 0 10px #fff, 0 0 15px #fff;
+        line-height: 1.2;
+      }
+      .checkpoint-label span {
+        display: block;
+        font-size: 12px;
+        font-weight: 500;
+        opacity: 0.8;
+      }
+
+      /* Fixed Checkpoint Coordinates */
+      #cpWrap0 { bottom: 12%; left: 11%; }
+      #cpWrap1 { bottom: 22%; left: 22%; }
+      #cpWrap2 { bottom: 38%; left: 41%; }
+      #cpWrap3 { bottom: 53%; left: 56%; }
+      #cpWrap4 { bottom: 68%; left: 66%; }
+      #cpWrap5 { bottom: 86%; left: 81%; } /* peak */
+
+      .avatar-icon {
+        position: absolute;
+        width: 30px; height: 42px;
+        background: #111;
+        border: 2px solid #fff;
+        border-radius: 50%;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        transform: translate(-50%, 50%);
+        z-index: 3;
+        transition: bottom 2.5s cubic-bezier(0.4, 0, 0.2, 1), left 2.5s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .altitude-meter {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-family: monospace;
+        font-size: 32px;
+        font-weight: bold;
+        color: #ffffff;
+        background: rgba(0,0,0,0.7);
+        padding: 5px 25px;
+        border-radius: 12px;
+        text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        letter-spacing: 2px;
+        z-index: 4;
+      }
+
+      .end-title {
+        position: absolute;
+        top: 30%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 72px;
+        font-weight: 900;
+        color: #ffffff;
+        letter-spacing: 6px;
+        opacity: 0;
+        transition: opacity 1000ms ease;
+        text-shadow: 0 4px 15px rgba(0,0,0,0.9);
+        z-index: 5;
+      }
+      .end-title.glow {
+        text-shadow: 0 0 40px rgba(250, 204, 21, 1), 0 4px 15px rgba(0,0,0,0.9);
+        color: #facc15;
+      }
+      
+      @keyframes vibrateShake {
+        0% { transform: translate(1px, 1px) rotate(0deg); }
+        10% { transform: translate(-1px, -2px) rotate(-1deg); }
+        20% { transform: translate(-3px, 0px) rotate(1deg); }
+        30% { transform: translate(3px, 2px) rotate(0deg); }
+        40% { transform: translate(1px, -1px) rotate(1deg); }
+        50% { transform: translate(-1px, 2px) rotate(-1deg); }
+        60% { transform: translate(-3px, 1px) rotate(0deg); }
+        70% { transform: translate(3px, 1px) rotate(-1deg); }
+        80% { transform: translate(-1px, -1px) rotate(1deg); }
+        90% { transform: translate(1px, 2px) rotate(0deg); }
+        100% { transform: translate(1px, -2px) rotate(-1deg); }
+      }
+      @keyframes intenseShake {
+        0% { transform: translate(3px, 3px) rotate(0deg); }
+        10% { transform: translate(-3px, -4px) rotate(-2deg); }
+        20% { transform: translate(-6px, 0px) rotate(2deg); }
+        30% { transform: translate(6px, 4px) rotate(0deg); }
+        40% { transform: translate(3px, -3px) rotate(2deg); }
+        50% { transform: translate(-3px, 4px) rotate(-2deg); }
+        60% { transform: translate(-6px, 3px) rotate(0deg); }
+        70% { transform: translate(6px, 3px) rotate(-2deg); }
+        80% { transform: translate(-3px, -3px) rotate(2deg); }
+        90% { transform: translate(3px, 4px) rotate(0deg); }
+        100% { transform: translate(3px, -4px) rotate(-2deg); }
+      }
+      @keyframes massiveShake {
+        0% { transform: translate(10px, 10px) rotate(0deg); }
+        10% { transform: translate(-10px, -15px) rotate(-5deg); }
+        20% { transform: translate(-20px, 0px) rotate(5deg); }
+        30% { transform: translate(20px, 15px) rotate(0deg); }
+        40% { transform: translate(10px, -10px) rotate(5deg); }
+        50% { transform: translate(-10px, 15px) rotate(-5deg); }
+        60% { transform: translate(-20px, 10px) rotate(0deg); }
+        70% { transform: translate(20px, 10px) rotate(-5deg); }
+        80% { transform: translate(-10px, -10px) rotate(5deg); }
+        90% { transform: translate(10px, 15px) rotate(0deg); }
+        100% { transform: translate(10px, -15px) rotate(-5deg); }
+      }
+      
+      .vibrate { animation: vibrateShake 0.5s infinite; }
+      .intense-vibrate { animation: intenseShake 0.4s infinite; }
+      .massive-shake { animation: massiveShake 0.5s forwards; }
+    </style>
+
+    <section class="screen" id="climbingMapScreen">
+      <div id="climbingMapBg"></div>
+      
+      <div class="ascent-map" id="ascentMap">
+        <div class="ascent-path-line">
+          <svg preserveAspectRatio="none">
+             <!-- A curved dashed path crossing the checkpoints uphill -->
+             <path d="M 0,100 Q 30,80 32,73 Q 55,50 57,48 Q 75,25 76,23 Q 100,0 100,0" vector-effect="non-scaling-stroke"></path>
+          </svg>
+        </div>
+
+        <div class="checkpoint-wrapper" id="cpWrap0">
+          <div class="checkpoint checkpoint--start" id="cp0">0</div>
+          <div class="checkpoint-label">ПОЧЕТОК<br><span>600м</span></div>
+        </div>
+        <div class="checkpoint-wrapper" id="cpWrap1">
+          <div class="checkpoint" id="cp1">1</div>
+          <div class="checkpoint-label">ЧЕКОРНИК 1<br><span>800м</span></div>
+        </div>
+        <div class="checkpoint-wrapper" id="cpWrap2">
+          <div class="checkpoint" id="cp2">2</div>
+          <div class="checkpoint-label">ЧЕКОРНИК 2<br><span>1200м</span></div>
+        </div>
+        <div class="checkpoint-wrapper" id="cpWrap3">
+          <div class="checkpoint" id="cp3">3</div>
+          <div class="checkpoint-label">ЧЕКОРНИК 3<br><span>1800м</span></div>
+        </div>
+        <div class="checkpoint-wrapper" id="cpWrap4">
+          <div class="checkpoint" id="cp4">4</div>
+          <div class="checkpoint-label">ЧЕКОРНИК 4<br><span>2400м</span></div>
+        </div>
+        <div class="checkpoint-wrapper" id="cpWrap5">
+          <div class="checkpoint peak" id="cp5">⛺</div>
+          <div class="checkpoint-label">ВРВ 5<br><span>2750м</span></div>
+        </div>
+
+        <div class="avatar-icon" id="ascentAvatar"></div>
+        <div class="altitude-meter" id="altitudeMeter">ВИСИНА: 1200м</div>
+      </div>
+
+      <h2 class="end-title" id="ascentTitle"></h2>
+    </section>
+
+    <!-- ========== 6. ЕКРАН ЗА ПРЕМИН НА НИВО ========== -->
+    <section class="screen" id="levelCompleteScreen">
+      <div class="screen__atmosphere" aria-hidden="true">
+        <div class="screen__fog"></div>
+      </div>
+      <div class="screen__center">
+        <div class="lcKicker" id="lcKicker">НИВО ЗАВРШЕНО</div>
+        <h2 class="lcTitle" id="lcTitle">—</h2>
+        <p class="lcMood" id="lcMood">—</p>
+        <div class="lcStats">
+          <div class="lcStat">
+            <div class="lcStat__label">Резултат</div>
+            <div class="lcStat__value" id="lcScore">0</div>
+          </div>
+          <div class="lcStat">
+            <div class="lcStat__label">Животи</div>
+            <div class="lcStat__value" id="lcHearts">❤❤❤</div>
+          </div>
+          <div class="lcStat">
+            <div class="lcStat__label">Следно ниво</div>
+            <div class="lcStat__value" id="lcNextLevel">2</div>
+          </div>
+        </div>
+        <button class="button button--primary button--start" id="continueClimbButton" type="button">Продолжи искачување</button>
+      </div>
+    </section>
+
+    <!-- ========== 7. КРАЕН ЕКРАН ========== -->
+    <section class="screen" id="endScreen">
+      <div class="screen__atmosphere" aria-hidden="true">
+        <div class="screen__fog"></div>
+      </div>
+      <div class="screen__center">
+        <div class="endKicker" id="endKicker">КРАЈ НА ИСКАЧУВАЊЕТО</div>
+        <h2 class="endTitle" id="endTitle">—</h2>
+        <p class="endMessage" id="endMessage">—</p>
+
+        <div class="endStats">
+          <div class="endStat">
+            <div class="endStat__label">Твој резултат</div>
+            <div class="endStat__value" id="finalScoreValue">0</div>
+          </div>
+          <div class="endStat">
+            <div class="endStat__label">Најдобар резултат</div>
+            <div class="endStat__value" id="finalBestScoreValue">0</div>
+          </div>
+          <div class="endStat">
+            <div class="endStat__label">Планина</div>
+            <div class="endStat__value" id="finalMountainValue">—</div>
+          </div>
+          <div class="endStat">
+            <div class="endStat__label">Достигнато ниво</div>
+            <div class="endStat__value" id="finalLevelValue">—</div>
+          </div>
+        </div>
+
+        <div class="endActions">
+          <button class="button button--primary button--start" id="restartButton" type="button">Обиди се повторно</button>
+          <button class="button button--ghost" id="backToStartButton" type="button">Почетен екран</button>
+        </div>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
